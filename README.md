@@ -1,0 +1,33 @@
+# Garuda and Amrita
+
+Interactive Madhubani story. Plain HTML + JavaScript (GSAP), no build step.
+
+Pages: home.html → prologue.html → screen2.html → screen3.html → screen4.html → screen5.html → screen6.html → screen7.html
+
+Mobile version: mobile/ (same pages, tap or swipe to move through the story, portrait framing).
+Phones that open the home page are sent to mobile/ automatically; add ?desktop to the address to stay on the desktop version.
+The mobile pages use the drawings from the main folders (../art, ../s2 …), so there is only one copy of the art.
+
+Folders:
+- art/ home page drawings · pro/ prologue drawings + story card
+- s2/ s3/ s4/ s5/ s6/ drawings for screens 2–6
+- fonts/ Yatra One · vendor/ gsap.min.js
+- mobile/ the phone pages + mobile.js / mobile.css
+- audio/music.mp3 the background music · music.js the player, voice-over and the settings panel
+- mudra.js the mudra camera · mp/ hand tracking files and the two mudra guide pictures
+
+Put everything at the top level of the repository (index.html must be in the root) and turn on GitHub Pages.
+
+Background music: index.html is a small player page. It plays audio/music.mp3 on a seamless loop and shows the
+story pages inside it, so the music carries on from page to page. Browsers only allow sound after the first
+click, tap or key press, so the music starts then. Any page opened on its own address jumps into the player.
+
+Mudra camera (Screen 5, "That night, Kadru gathered her sons…"): the page offers to turn on the camera; the visitor
+raises one finger (Kadru's word) and then makes a thumb-up fist on a flat palm (no choice) to command her sons.
+Saying no, or having no camera, plays the line as normal. Hand tracking is MediaPipe Hands, served from mp/
+(model files end in .wasm so any static host serves them) and runs in the browser: nothing is recorded or sent.
+The camera only works over https (GitHub Pages is) or on localhost.
+
+Settings button: top right on every page (the gear). It opens sliders for voice-over volume and speed,
+background music volume, and playback speed (how fast the animations and transitions run). The choices are remembered.
+Voice-over reads each story card aloud with the browser's own voice (it prefers an Indian English voice when the device has one).
